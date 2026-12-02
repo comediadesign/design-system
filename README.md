@@ -97,6 +97,20 @@ leave out hides its button. `variant="card"` is Slides' floating card;
 `variant="plain"` drops the rules and header row for pages that build
 hierarchy from type and space. Pins, panels and sign-in stay per app.
 
+**The suite's paintings** (`art`, v0.11.0) are the 19 public-domain
+paintings on the Figma library's Art page, as WebP files in `assets/art/`
+(2000–2400px, plus 480px thumbnails, 7.6MB in all). `ARTWORKS` lists each one
+with its set (`ART_SETS`: Landscapes; Kandinsky, Klee, Mondrian; Klimt),
+title, artist, date and an optional `focus` (CSS background-position); `artSrc`
+and `artThumb` give URLs, `artMuseum` and `artLink` the credit. Each is Open
+Access (CC0) at its museum: the checks are listed in `art/index.ts`. Mail shows
+them behind its glass panel (Settings → Background). The files import as static
+assets, so an app's bundler only serves the ones it shows.
+
+```ts
+import { ARTWORKS, artSrc, artMuseum } from '@comedia/design-system/art';
+```
+
 Each app also needs:
 
 - **Tailwind:** `@import "@comedia/design-system/ui.css";` after the theme, so Tailwind generates the classes these files use.
@@ -143,6 +157,7 @@ Every app keeps the same components, spacing and type. Only the overridden token
 
 ## Versions
 
+- **v0.11.0**: `art`, the suite's 19 paintings (the Figma library's Art page) with their titles, artists, dates and museum credits, moved here from Mail so every app can use them.
 - **v0.10.0**: `ui/comments`, the comment threads from Slides, with no deck code left in: Slides and Patterns share the surface and keep their own tables and actions.
 - **v0.6.0**: the colour cleanup (Figma: Colour cleanup page). 54 primitives become 31: near-identical greys, yellows, blues, off-whites and white steps merged; the greys renumbered in order. Badges follow one rule, a status colour at 15% behind text in that colour, with their own tokens (`--color-badge-<kind>-bg/-fg`); `pink/300` (#FF6BA6) is the reminder text so it passes contrast. Clearer CSS names: `--color-accent-star`, `--color-accent-active`, `--color-danger`, `--color-accent-unread`, `--color-accent-send`, `--color-row-hover`, `--color-row-band`, `--color-text-on-yellow`. The old names still work for this release (`tokens/deprecated.json`) and go in v0.7. Links, the unread dot and "cold" now use the accent blues; surface is the shell; the send button is gold.
 - **v0.5.1**: two React lint fixes from Slides: `useIsMobile` reads the media query through `useSyncExternalStore` (no effect, no first-render flash), and the sidebar skeleton's random width is fixed once with `useState`.
